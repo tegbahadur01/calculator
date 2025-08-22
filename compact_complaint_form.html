@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Complaint - Sai Enterprises</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Submit your product service complaint with Sai Enterprises. Quick technician support in Lucknow and nearby cities.">
+  <meta name="keywords" content="Complaint Form, Product Service, Technician Support, Sai Enterprises, Lucknow Plumbing">
+  <meta name="author" content="Sai Enterprises">
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Variables */
+    :root {
+      --primary-color: #007BFF;
+      --primary-hover: #0056b3;
+      --secondary-color: #6c757d;
+      --bg-color: #f8f9fa;
+      --form-bg: #ffffff;
+      --text-color: #343a40;
+      --label-color: #495057;
+      --border-color: #dee2e6;
+      --border-focus: #80bdff;
+      --shadow-color: rgba(0, 123, 255, 0.1);
+      --success-color: #28a745;
+      --error-color: #dc3545;
+      --font-family: 'Poppins', sans-serif;
+      --footer-bg: #2c3e50;
+      --footer-text: #ecf0f1;
+    }
+
+    /* Reset & General Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Main Content Container */
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Back Button */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--primary-color);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px var(--shadow-color);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--shadow-color);
+    }
+
+    /* Compact Form Container */
+    .form-container {
+      background: var(--form-bg);
+      max-width: 450px;
+      width: 100%;
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Form Header */
+    .form-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-header h2 {
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    
+    .form-header p {
+      color: var(--secondary-color);
+      font-size: 14px;
+    }
+    
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    label {
+      display: block;
+      font-weight: 500;
+      color: var(--label-color);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    /* Input Styles */
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      font-size: 14px;
+      font-family: var(--font-family);
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px var(--shadow-color);
+      outline: none;
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    ::placeholder {
+        color: #999;
+        font-size: 13px;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-hover));
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: var(--font-family);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 123, 255, 0.3);
+    }
+    
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Result Messages */
+    #result {
+      margin-top: 15px;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Footer Styles */
+    .footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #3498db;
+    }
+
+    .footer p {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      margin: 15px 0;
+    }
+
+    .footer-links a {
+      color: var(--footer-text);
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #3498db;
+    }
+
+    .footer-bottom {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #34495e;
+      font-size: 13px;
+      color: #95a5a6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .form-container {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .form-header h2 {
+        font-size: 20px;
+      }
+      
+      .back-btn {
+        top: 15px;
+        left: 15px;
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
+      .footer {
+        padding: 15px;
+      }
+
+      .footer-links a {
+        display: block;
+        margin: 5px 0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<a href="form.php" class="back-btn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+    <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+  </svg>
+  Back
+</a>
+
+<div class="container">
+  <div class="form-container">
+    <form id="complaintForm" enctype="multipart/form-data">
+      <div class="form-header">
+        <h2>Register Complaint</h2>
+        <p>Quick technician support</p>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" name="name" id="name" required placeholder="Enter your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Mobile Number</label>
+        <input type="tel" name="phone" id="phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+      </div>
+
+      <div class="form-group">
+        <label for="brand">Brand</label>
+        <select name="brand" id="brand" required>
+          <option value="">-- Select Brand --</option>
+          <option value="Parryware">Parryware</option>
+          <option value="Johnson">Johnson</option>
+          <option value="Duravit">Duravit</option>
+          <option value="Roca">Roca</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="problem">Problem Type</label>
+        <select name="problem" id="problem" required>
+          <option value="">-- Select Problem --</option>
+          <option value="Leakage">Leakage</option>
+          <option value="Not Working">Not Working</option>
+          <option value="Closet/Faucets">Closet/Faucets Issue</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="pincode">Pincode</label>
+        <input type="text" name="pincode" id="pincode" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit pincode">
+      </div>
+      
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea name="address" id="address" rows="3" required placeholder="Enter your complete address"></textarea>
+      </div>
+
+      <input type="hidden" name="confirm" value="no">
+
+      <button type="submit" class="submit-btn">Submit Complaint</button>
+
+      <div id="result"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <h3>Sai Enterprises</h3>
+    <p>Professional Plumbing & Sanitary Services</p>
+    <p>📍 Lucknow & Nearby Cities | 📞 +91-XXXXXXXXXX</p>
+    
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#complaints">Complaints</a>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Sai Enterprises. All rights reserved. | Trusted Service Provider</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Form submission handling
+document.getElementById('complaintForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(this);
+    const resultDiv = document.getElementById('result');
+    
+    // Simple validation
+    const name = formData.get('name');
+    const phone = formData.get('phone');
+    const brand = formData.get('brand');
+    const problem = formData.get('problem');
+    const pincode = formData.get('pincode');
+    const address = formData.get('address');
+    
+    if (!name || !phone || !brand || !problem || !pincode || !address) {
+        resultDiv.innerHTML = '<div class="message error">Please fill in all required fields.</div>';
+        return;
+    }
+    
+    // Phone validation
+    if (!/^[0-9]{10}$/.test(phone)) {
+        resultDiv.innerHTML = '<div class="message error">Please enter a valid 10-digit mobile number.</div>';
+        return;
+    }
+    
+    // Pincode validation
+    if (!/^[0-9]{6}$/.test(pincode)) {
+        resultDiv.innerHTML = '<div class="message error">Please enter a valid 6-digit pincode.</div>';
+        return;
+    }
+    
+    // Simulate form submission
+    resultDiv.innerHTML = '<div class="message success">✅ Complaint submitted successfully! A technician will contact you soon.</div>';
+    
+    // Reset form after successful submission
+    setTimeout(() => {
+        this.reset();
+        resultDiv.innerHTML = '';
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
